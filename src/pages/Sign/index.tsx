@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { notifyAdminsSignup } from '@/lib/notifyAdminsSignup'
 import { useNavigate } from "react-router-dom";
 import { supabase } from "../../integrations/supabase/client";
 import { User, Session } from "@supabase/supabase-js";
@@ -310,6 +311,7 @@ export function Sign() {
           },
         });
 
+        notifyAdminsSignup(authData?.user?.id)
         if (authError || !authData.user) {
           toast({
             title: "Erro no registro",
@@ -395,6 +397,7 @@ export function Sign() {
           },
         });
 
+        notifyAdminsSignup(authData?.user?.id)
         if (authError) {
           toast({
             title: "Erro no registro",

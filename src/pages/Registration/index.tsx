@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { notifyAdminsSignup } from '@/lib/notifyAdminsSignup'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { supabase } from '@/integrations/supabase/client'
 import { useToast } from '@/hooks/use-toast'
@@ -136,6 +137,7 @@ export function Registration() {
         }
       })
 
+      notifyAdminsSignup(authData?.user?.id)
       if (authError) {
         toast({
           title: 'Erro no registro',

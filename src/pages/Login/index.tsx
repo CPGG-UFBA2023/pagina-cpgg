@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { notifyAdminsSignup } from '@/lib/notifyAdminsSignup'
 import { useNavigate } from "react-router-dom";
 import { supabase } from "../../integrations/supabase/client";
 import { User, Session } from "@supabase/supabase-js";
@@ -185,13 +186,14 @@ export function Login() {
     try {
       const redirectUrl = `${window.location.origin}/`;
 
-      const { error } = await supabase.auth.signUp({
+      const { data: signUpData, error } = await supabase.auth.signUp({
         email: signupEmail,
         password: signupPassword,
         options: {
           emailRedirectTo: redirectUrl,
         },
       });
+      notifyAdminsSignup(signUpData?.user?.id);
 
       if (error) {
         if (error.message.includes("User already registered")) {

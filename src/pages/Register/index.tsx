@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { notifyAdminsSignup } from '@/lib/notifyAdminsSignup'
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../../integrations/supabase/client';
 import { useToast } from '../../hooks/use-toast';
@@ -57,7 +58,7 @@ export function Register() {
       const redirectUrl = `${window.location.origin}/`;
       
       // Registro no Supabase Auth com metadados
-      const { error } = await supabase.auth.signUp({
+      const { data: signUpData, error } = await supabase.auth.signUp({
         email: formData.email,
         password: formData.password,
         options: {
@@ -69,6 +70,7 @@ export function Register() {
           }
         }
       });
+      notifyAdminsSignup(signUpData?.user?.id);
 
       if (error) {
         if (error.message.includes('User already registered')) {
