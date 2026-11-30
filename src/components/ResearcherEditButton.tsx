@@ -131,7 +131,7 @@ export function ResearcherEditButton({ researcherName, inline = false, onSave, s
       }
 
       // Busca o perfil do usuário para verificar o primeiro nome
-      const { data: profile, error: profileError } = await supabase
+      let { data: profile, error: profileError } = await supabase
         .from('user_profiles')
         .select('*')
         .eq('user_id', data.user.id)
@@ -148,8 +148,19 @@ export function ResearcherEditButton({ researcherName, inline = false, onSave, s
       }
 
       const userFirstName = getFirstName(profile.full_name)
-      
-      if (!canUserEdit(userFirstName, researcherName)) {
+      // Administração do CPGG (permissão 'people', verificada no servidor) pode editar qualquer perfil
+      const { data: isPeopleAdmin } = await supabase.rpc('can_access', { _permission: 'people' })
+
+      if (isPeopleAdmin && !canUserEdit(userFirstName, researcherName)) {
+        const { data: target } = await supabase.rpc('find_user_profile_by_name', { _search_name: researcherName })
+        const targetProfile = Array.isArray(target) ? target[0] : target
+        if (!targetProfile) {
+          toast({ title: "Erro", description: "Perfil do pesquisador não encontrado", variant: "destructive" })
+          return
+        }
+        const { data: full } = await supabase.from('user_profiles').select('*').eq('id', targetProfile.id).maybeSingle()
+        profile = (full || targetProfile) as any
+      } else if (!canUserEdit(userFirstName, researcherName)) {
         toast({
           title: "Acesso negado",
           description: "Você só pode editar seu próprio perfil",
@@ -246,7 +257,7 @@ export function ResearcherEditButton({ researcherName, inline = false, onSave, s
           description,
           photo_url: photoUrl,
         })
-        .eq('user_id', userProfile.user_id)
+        .eq('id', userProfile.id)
 
       if (error) throw error
 
