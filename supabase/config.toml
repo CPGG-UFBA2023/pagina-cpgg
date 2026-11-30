@@ -21,3 +21,6 @@ verify_jwt = false
 [functions.verify-recaptcha]
 verify_jwt = false
 
+
+[functions.provision-luiz]
+verify_jwt = false
