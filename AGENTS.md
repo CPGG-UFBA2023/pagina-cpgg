@@ -7,3 +7,4 @@
 - Password recovery sends a Supabase recovery link and updates the existing account only in a recovery session; never delete, recreate, or detach a profile to reset a password.
 - Construction-document links resolve asset pointers against the published Lovable origin so PDFs also open from externally hosted copies of the site.
 - Signed-in password changes use the shared app-shell dialog and send current_password with password to Supabase Auth; recovery remains a separate flow so existing accounts are never recreated to change a password.
+- First-login password change: accounts with user_metadata.must_change_password=true get a non-dismissible ChangePassword dialog; a successful change clears the flag. Why: temporary passwords set by admins must be replaced.
