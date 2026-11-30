@@ -10,6 +10,7 @@ import styles from './ChangePassword.module.css';
 
 export function ChangePassword() {
   const [signedIn, setSignedIn] = useState(false);
+  const [forced, setForced] = useState(false);
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState('');
   const [password, setPassword] = useState('');
@@ -17,12 +18,17 @@ export function ChangePassword() {
   const [pending, setPending] = useState(false);
   const [message, setMessage] = useState('');
   const location = useLocation();
-  const change = useRef(createPasswordChange(attributes => supabase.auth.updateUser(attributes)));
+  const change = useRef(createPasswordChange(attributes => supabase.auth.updateUser({ ...attributes, data: { must_change_password: false } })));
   useEffect(() => {
     let mounted = true;
     const check = async () => {
       const { data, error } = await supabase.auth.getUser();
-      if (mounted) setSignedIn(Boolean(data.user) && !error);
+      if (!mounted) return;
+      const ok = Boolean(data.user) && !error;
+      setSignedIn(ok);
+      const must = ok && data.user?.user_metadata?.must_change_password === true;
+      setForced(must);
+      if (must) setOpen(true);
     };
     const { data: { subscription } } = supabase.auth.onAuthStateChange(() => { void check(); });
     void check();
@@ -31,9 +37,9 @@ export function ChangePassword() {
   if (!signedIn || location.pathname === '/reset-password') return null;
   return <>
     <Button variant="outline" className={`${styles.trigger} gap-2 bg-background text-foreground shadow-sm`} onClick={() => { setMessage(''); setOpen(true); }}><KeyRound className="h-4 w-4" />Alterar senha</Button>
-    <Dialog open={open} onOpenChange={value => { if (!pending) { setOpen(value); setCurrent(''); setPassword(''); setConfirmation(''); } }}>
-      <DialogContent className={styles.dialog}>
-        <DialogHeader><DialogTitle>Alterar senha</DialogTitle><DialogDescription>Senha atual e nova senha</DialogDescription></DialogHeader>
+    <Dialog open={open} onOpenChange={value => { if (!pending && !(forced && !value)) { setOpen(value); setCurrent(''); setPassword(''); setConfirmation(''); } }}>
+      <DialogContent className={styles.dialog} onEscapeKeyDown={e => { if (forced) e.preventDefault(); }} onPointerDownOutside={e => { if (forced) e.preventDefault(); }}>
+        <DialogHeader><DialogTitle>Alterar senha</DialogTitle><DialogDescription>{forced ? 'Primeiro acesso: crie uma nova senha para continuar. Use a senha provisória como senha atual.' : 'Senha atual e nova senha'}</DialogDescription></DialogHeader>
         <form className="grid gap-4" onSubmit={async event => {
           event.preventDefault();
           if (pending) return;
@@ -42,7 +48,7 @@ export function ChangePassword() {
             const { error, skipped } = await change.current(current, password, confirmation);
             if (skipped) return;
             if (error) { setMessage('Não foi possível alterar a senha. Confira a senha atual e a confirmação da nova senha.'); return; }
-            setCurrent(''); setPassword(''); setConfirmation(''); setMessage('Senha alterada com sucesso.');
+            setCurrent(''); setPassword(''); setConfirmation(''); setForced(false); setMessage('Senha alterada com sucesso.');
           } catch { setMessage('Não foi possível alterar a senha. Tente novamente.'); }
           finally { setPending(false); }
         }}>
