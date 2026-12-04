@@ -25,6 +25,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           allowed: boolean
           changed_by: string
@@ -57,6 +58,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -88,6 +90,7 @@ export type Database = {
           updated_at: string
           year_group: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -120,6 +123,7 @@ export type Database = {
           updated_at: string
           year: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_order?: number
@@ -151,6 +155,7 @@ export type Database = {
           photo_url: string
           title: string | null
         }
+        ComputedFields: never
         Insert: {
           caption?: string | null
           created_at?: string
@@ -192,6 +197,7 @@ export type Database = {
           parent_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -231,6 +237,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -271,6 +278,7 @@ export type Database = {
           technician_name: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           acronym: string
           chief_alternative_email?: string | null
@@ -339,6 +347,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           brand?: string | null
           created_at?: string
@@ -388,6 +397,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -424,6 +434,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           acquisition_date?: string | null
           brand?: string | null
@@ -468,6 +479,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           full_name: string
@@ -492,6 +504,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -521,6 +534,7 @@ export type Database = {
           returned_at: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           checkout_date: string
           created_at?: string
@@ -576,6 +590,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           archive_number?: number
           content: string
@@ -626,6 +641,7 @@ export type Database = {
           pdf_url: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -656,6 +672,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -695,6 +712,7 @@ export type Database = {
           validity_period: string
           vice_coordinator: string | null
         }
+        ComputedFields: never
         Insert: {
           coordinator: string
           created_at?: string
@@ -730,6 +748,7 @@ export type Database = {
           program: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -772,6 +791,7 @@ export type Database = {
           updated_at: string
           uso: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -816,6 +836,7 @@ export type Database = {
           volume: string
           year: string
         }
+        ComputedFields: never
         Insert: {
           article_title: string
           authors: string
@@ -848,6 +869,7 @@ export type Database = {
           researcher_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -880,6 +902,7 @@ export type Database = {
           student_name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -904,6 +927,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -937,6 +961,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           allowed?: boolean
           changed_by?: string | null
@@ -971,6 +996,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -1015,6 +1041,7 @@ export type Database = {
           updated_at: string
           visitor_count: number
         }
+        ComputedFields: never
         Insert: {
           city: string
           country: string
@@ -1044,7 +1071,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      access_permission_keys: { Args: never; Returns: string[] }
+      access_permission_keys: {
+        Args: Record<PropertyKey, never>
+        Returns: string[]
+      }
       can_access: { Args: { _permission: string }; Returns: boolean }
       check_user_profile_duplicates: {
         Args: { _email: string; _full_name: string }
@@ -1077,17 +1107,17 @@ export type Database = {
           user_id: string
         }[]
       }
-      generate_public_id: { Args: never; Returns: string }
-      get_admin_role: { Args: never; Returns: string }
+      generate_public_id: { Args: Record<PropertyKey, never>; Returns: string }
+      get_admin_role: { Args: Record<PropertyKey, never>; Returns: string }
       has_access_permission: {
         Args: { _permission: string; _user_id: string }
         Returns: boolean
       }
-      is_admin: { Args: never; Returns: boolean }
-      is_laiga_repo_user: { Args: never; Returns: boolean }
-      list_access_people: { Args: never; Returns: Json }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_laiga_repo_user: { Args: Record<PropertyKey, never>; Returns: boolean }
+      list_access_people: { Args: Record<PropertyKey, never>; Returns: Json }
       list_all_user_profiles: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           email: string
           full_name: string
@@ -1099,7 +1129,7 @@ export type Database = {
           user_id: string
         }[]
       }
-      my_access_permissions: { Args: never; Returns: Json }
+      my_access_permissions: { Args: Record<PropertyKey, never>; Returns: Json }
       reset_user_keep_profile_data: {
         Args: { _user_profile_id: string }
         Returns: Json
@@ -1133,7 +1163,10 @@ export type Database = {
         Args: { _program: string; _researcher_id: string }
         Returns: undefined
       }
-      sync_auth_users_to_profiles: { Args: never; Returns: Json }
+      sync_auth_users_to_profiles: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
     }
     Enums: {
       [_ in never]: never
