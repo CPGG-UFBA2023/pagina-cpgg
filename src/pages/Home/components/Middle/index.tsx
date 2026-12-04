@@ -37,6 +37,19 @@ export function Middle() {
 
   useEffect(() => {
     fetchNews()
+
+    const refreshVisibleNews = () => {
+      if (document.visibilityState === 'visible') void fetchNews()
+    }
+    window.addEventListener('focus', refreshVisibleNews)
+    document.addEventListener('visibilitychange', refreshVisibleNews)
+    const refreshInterval = window.setInterval(refreshVisibleNews, 30000)
+
+    return () => {
+      window.removeEventListener('focus', refreshVisibleNews)
+      document.removeEventListener('visibilitychange', refreshVisibleNews)
+      window.clearInterval(refreshInterval)
+    }
   }, [])
 
   useEffect(() => {

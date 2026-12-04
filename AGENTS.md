@@ -10,3 +10,4 @@
 - First-login password change: accounts with user_metadata.must_change_password=true get a non-dismissible ChangePassword dialog; a successful change clears the flag. Why: temporary passwords set by admins must be replaced.
 - Researcher profile edits: users with server permission can_access('people') may edit any researcher profile (target resolved by name, updated by profile id); others only their own. Why: CPGG admin maintains all profiles.
 - New sign-ups call notify-admins-signup with the new user id; the function emails coordenacao admins only for accounts under 30 min old and marks app_metadata.admin_signup_notified. Why: one email per account, no spam via arbitrary ids.
+- The home news carousel refreshes its server data on focus, visibility restoration, and every 30 seconds while visible. Why: corrected news titles must reach already-open home pages.
