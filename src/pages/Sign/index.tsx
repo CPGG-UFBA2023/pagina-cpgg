@@ -22,11 +22,6 @@ const registrationSchema = z
     email: z.string().trim().email("Email inválido").max(255),
     phone: z.string().trim().min(1, "Telefone é obrigatório").max(20),
     password: z.string().min(6, "Senha deve ter no mínimo 6 caracteres"),
-    confirmPassword: z.string(),
-  })
-  .refine((data) => data.password === data.confirmPassword, {
-    message: "As senhas não coincidem",
-    path: ["confirmPassword"],
   });
 
 export function Sign() {
@@ -35,7 +30,6 @@ export function Sign() {
     email: "",
     phone: "",
     password: "",
-    confirmPassword: "",
   });
   const [isLoading, setIsLoading] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -393,6 +387,7 @@ export function Sign() {
               phone: formData.phone,
               researcher_route: preRegisteredProfile.researcher_route || "pesquisador",
               profile_id: preRegisteredProfile.id,
+              must_change_password: true,
             },
           },
         });
@@ -643,7 +638,7 @@ export function Sign() {
 
           <div className={styles.formBox} style={{ maxWidth: "600px", margin: "0 auto" }}>
             <div className={styles.formTitle}>
-              <p>Criar Nova Conta</p>
+              <p>Registro</p>
               <p
                 style={{
                   fontSize: "12px",
@@ -759,21 +754,12 @@ export function Sign() {
             <input
               type="password"
               name="password"
-              placeholder="Senha (mínimo 6 caracteres)"
+              placeholder="Entre com a senha provisória"
               value={formData.password}
               onChange={handleInputChange}
               required
               disabled={isLoading}
               minLength={6}
-            />
-            <input
-              type="password"
-              name="confirmPassword"
-              placeholder="Confirmar senha"
-              value={formData.confirmPassword}
-              onChange={handleInputChange}
-              required
-              disabled={isLoading}
             />
             <div style={{ display: "flex", justifyContent: "center", margin: "15px 0" }}>
               <ReCAPTCHA
