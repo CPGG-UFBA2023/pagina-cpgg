@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import NotFound from './pages/NotFound'
 import { Home } from './pages/Home'
 import { Contact } from './pages/Contact'
@@ -198,7 +198,8 @@ export function Router() {
          <Route path='/spaces' element={<Spaces />} />
          <Route path='/labs' element={<Labs />} />
          <Route path='/labs/laiga' element={<Laiga />} />
-         <Route path='/labs/labfis' element={<LabFis />} />
+         <Route path='/labs/labfir' element={<LabFis />} />
+         <Route path='/labs/labfis' element={<Navigate to='/labs/labfir' replace />} />
          <Route path='/labs/:acronym' element={<DynamicLab />} />
 
          <Route path='/labs/laiga/reservation-form' element={<RF />} />

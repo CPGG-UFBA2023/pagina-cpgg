@@ -39,9 +39,9 @@ export function CPGG2() {
                 <h2>{t('labs.lamod')}</h2>
               </div>
             </Link>
-            <Link to="/labs/labfis" className={styles.labCard}>
+            <Link to="/labs/labfir" className={styles.labCard}>
               <div className={styles.LabFis}>
-                <h2>LabFis</h2>
+                <h2>LabFiR</h2>
                 <h2>{t('labs.labfis')}</h2>
               </div>
             </Link>

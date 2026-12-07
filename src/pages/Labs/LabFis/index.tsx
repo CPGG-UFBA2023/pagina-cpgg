@@ -12,13 +12,13 @@ const LEGEND3 = 'Esquema da Estação de Permeametria Transiente'
 const GRAD = 'linear-gradient(180deg, rgba(2,0,36,0.05) 0%, rgba(63,9,121,0.35) 100%)'
 
 export function LabFis() {
-  const { photos, refetch } = useLabPhotos('LabFis')
+  const { photos, refetch } = useLabPhotos('LabFiR')
 
   return (
     <div className={styles.pageContainer}>
       <Header />
       <LabPhotosEditor
-        acronym="LabFis"
+        acronym="LabFiR"
         onSaved={refetch}
         slots={[
           { index: 1, label: 'Foto 1', currentLegend: LEGEND1 },
@@ -50,7 +50,7 @@ export function LabFis() {
               </div>
             </div>
             <div className={styles.content}>
-              <ul>LabFis</ul>
+              <ul>LabFiR</ul>
               <a className={styles.subtitle}>Laboratório de Propriedades Físicas das Rochas</a>
 
               <b className={styles.purpleText}>Histórico</b>
