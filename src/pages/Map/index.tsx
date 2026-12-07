@@ -33,7 +33,7 @@ export function Map() {
       try {
         const { data, error } = await supabase
           .from('visitor_locations')
-          .select('*');
+          .select('id, city, country, latitude, longitude, visitor_count, created_at, updated_at');
 
         if (error) throw error;
         
