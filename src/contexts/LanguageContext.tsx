@@ -293,7 +293,7 @@ const translations = {
     'technicians.administrativeSecretary': 'Secretária Administrativa',
     'technicians.itTechnician': 'Técnica em T.I.',
     'technicians.driver': 'Motorista',
-    'technicians.labTechnician': 'Técnico de Laboratório',
+    'technicians.labTechnician': 'Bolsista',
   },
   en: {
     // Header
@@ -578,7 +578,7 @@ const translations = {
     'technicians.administrativeSecretary': 'Administrative Secretary',
     'technicians.itTechnician': 'IT Technician',
     'technicians.driver': 'Driver',
-    'technicians.labTechnician': 'Laboratory Technician',
+    'technicians.labTechnician': 'Scholarship Holder',
   }
 };
 

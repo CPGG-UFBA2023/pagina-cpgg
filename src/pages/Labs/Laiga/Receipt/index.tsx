@@ -151,7 +151,7 @@ export function LaigaReceipt() {
               
               <div className={styles.signatureBox}>
                 <div className={styles.signatureLine}></div>
-                <p>Assinatura do Técnico do LAIGA</p>
+                <p>Assinatura do Bolsista do LAIGA</p>
                 <p>Michel Nascimento</p>
               </div>
             </div>
