@@ -61,3 +61,9 @@
 - [ ] Validar criação e edição autenticadas — bloqueado porque este Supabase externo não fornece sessão de teste
 - [x] Permitir apagar álbuns e fotos com prazo de 10 segundos para desfazer
 - [ ] Validar exclusão e desfazer autenticados — bloqueado porque este Supabase externo não fornece sessão de teste
+
+# Abertura Feliz 2027
+
+- [x] Adicionar fogos de artifício e saudação por cinco segundos na página inicial
+- [x] Encerrar automaticamente após 02/01/2027 no horário da Bahia
+- [x] Verificar animação, encerramento e telas pequenas
