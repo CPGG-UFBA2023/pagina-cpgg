@@ -212,12 +212,12 @@ export function ProductivityReports() {
       />
 
       <Dialog open={showAdd} onOpenChange={open => { if (!saving) setShowAdd(open) }}>
-        <DialogContent className="sm:max-w-[400px]">
+        <DialogContent className={`productivity-report-dialog ${styles.reportDialog}`}>
           <DialogHeader>
             <DialogTitle>Adicionar relatório</DialogTitle>
             <DialogDescription>A capa é gerada a partir da primeira página do PDF.</DialogDescription>
           </DialogHeader>
-          <form onSubmit={handleAdd} className="space-y-3">
+          <form onSubmit={handleAdd} className={`space-y-3 ${styles.reportForm}`}>
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1">
                 <Label htmlFor="report-start">Ano inicial</Label>
@@ -235,7 +235,7 @@ export function ProductivityReports() {
               <Upload size={16} className="mr-2 shrink-0" />
               <span className="truncate">{file ? file.name : 'Selecionar PDF do relatório'}</span>
             </Button>
-            {formError && <p className="text-sm text-destructive">{formError}</p>}
+            {formError && <p className={`text-sm text-destructive ${styles.formError}`}>{formError}</p>}
             <div className="flex justify-end gap-2">
               <Button type="button" variant="outline" disabled={saving} onClick={() => setShowAdd(false)}>Cancelar</Button>
               <Button type="submit" disabled={saving}>{saving ? 'Enviando…' : 'Adicionar'}</Button>
@@ -245,7 +245,7 @@ export function ProductivityReports() {
       </Dialog>
 
       <Dialog open={!!toDelete} onOpenChange={open => { if (!open && !saving) setToDelete(null) }}>
-        <DialogContent className="sm:max-w-[380px]">
+        <DialogContent className={`productivity-report-dialog ${styles.reportDialog}`}>
           <DialogHeader>
             <DialogTitle>Excluir relatório</DialogTitle>
             <DialogDescription>

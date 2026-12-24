@@ -171,7 +171,7 @@ All colors MUST be HSL.
   }
 
   /* Main app container */
-  body > div:not(.sign):not(:has(.sign)) {
+  body > div:not(.sign):not(:has(.sign)):not(.productivity-report-dialog) {
     height: 100vh !important;
     display: flex !important;
     flex-direction: column !important;
