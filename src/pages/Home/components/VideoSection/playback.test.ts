@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { shouldAutoplayDrone } from './playback'
+import { shouldAutoplayDrone, shouldOfferDronePlayback } from './playback'
 
 describe('lightweight drone playback', () => {
   test('normal connections keep automatic playback', () => {
@@ -13,5 +13,13 @@ describe('lightweight drone playback', () => {
   })
   test('reduced motion keeps a static cover', () => {
     expect(shouldAutoplayDrone(false, '4g', true)).toBe(false)
+  })
+  test('blocked or paused playback always offers manual playback', () => {
+    expect(shouldOfferDronePlayback(false)).toBe(true)
+    expect(shouldOfferDronePlayback(true)).toBe(false)
+  })
+  test('unavailable video uses retry instead of a broken play control', () => {
+    expect(shouldOfferDronePlayback(false, true)).toBe(false)
+    expect(shouldOfferDronePlayback(false, false, true)).toBe(false)
   })
 })

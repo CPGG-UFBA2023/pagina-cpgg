@@ -74,4 +74,11 @@
 - [x] Pausar o vídeo fora da tela e evitar início automático em conexões lentas
 - [x] Adiar imagens abaixo da capa e o modo de apresentação
 - [x] Verificar a página no computador e no celular
-- [ ] Comprimir o vídeo original — depende de um arquivo ou link válido; o atual está vencido e o arquivo não está acessível
+- [ ] Comprimir o vídeo original — arquivo recuperado; substituição depende de acesso de envio ao armazenamento
+
+# Reprodução do vídeo do prédio
+
+- [x] Recuperar acesso ao vídeo sem abrir os demais arquivos da pasta
+- [x] Substituir endereço vencido por acesso renovado automaticamente
+- [x] Manter reprodução manual quando o dispositivo bloqueia o início automático
+- [x] Verificar reprodução real no computador e em tela de celular

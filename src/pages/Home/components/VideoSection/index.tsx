@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import buildingAsset from '@/assets/cpgg-building-aerial.jpg.asset.json'
-import { shouldAutoplayDrone } from './playback'
+import { shouldAutoplayDrone, shouldOfferDronePlayback } from './playback'
 import styles from './VideoSection.module.css'
 
 interface VideoSectionProps {
-  videoUrl: string
+  videoUrl?: string
+  unavailable?: boolean
+  onRetry?: () => void
 }
 
-export function VideoSection({ videoUrl }: VideoSectionProps) {
+export function VideoSection({ videoUrl, unavailable, onRetry }: VideoSectionProps) {
   const container = useRef<HTMLDivElement>(null)
   const video = useRef<HTMLVideoElement>(null)
   const [active, setActive] = useState(false)
@@ -15,6 +17,9 @@ export function VideoSection({ videoUrl }: VideoSectionProps) {
   const [pageVisible, setPageVisible] = useState(true)
   const [ready, setReady] = useState(false)
   const [failed, setFailed] = useState(false)
+  const [playing, setPlaying] = useState(false)
+
+  useEffect(() => { setFailed(false); setReady(false) }, [videoUrl])
 
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.05 })
@@ -38,15 +43,15 @@ export function VideoSection({ videoUrl }: VideoSectionProps) {
 
   useEffect(() => {
     const element = video.current
-    if (!element || !active || failed) return
+    if (!element || !active || failed || !videoUrl) return
     if (inView && pageVisible) void element.play().catch(() => { /* Poster and play control remain available. */ })
     else element.pause()
-  }, [active, inView, pageVisible, failed])
+  }, [active, inView, pageVisible, failed, videoUrl])
 
   return (
     <div ref={container} className={styles.videoContainer} data-testid="drone-section">
-      <img className={styles.poster} src={buildingAsset.url} alt="Vista aérea do prédio do CPGG" fetchPriority="high" decoding="async" />
-      {active && !failed && <video
+      <img className={styles.poster} src={buildingAsset.url} alt="Vista aérea do prédio do CPGG" decoding="async" />
+      <video
         ref={video}
         data-testid="drone-video"
         className={styles.video}
@@ -56,13 +61,25 @@ export function VideoSection({ videoUrl }: VideoSectionProps) {
         loop
         playsInline
         onLoadedData={() => setReady(true)}
-        onError={() => setFailed(true)}
+        onPlaying={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onError={() => { setFailed(true); setPlaying(false) }}
         src={videoUrl}
       >
         Seu navegador não suporta vídeos HTML5.
-      </video>}
+      </video>
       <div className={styles.overlay}>
-        {!failed && (!active || !ready) && <button type="button" className={styles.playButton} onClick={() => { setActive(true); void video.current?.play().catch(() => {}) }}>Reproduzir vídeo do prédio</button>}
+        {(failed || unavailable) ? <>
+          <span role="status">Vídeo temporariamente indisponível.</span>
+          <button type="button" className={styles.playButton} onClick={() => { setFailed(false); video.current?.load(); onRetry?.() }}>Tentar carregar vídeo novamente</button>
+        </> : shouldOfferDronePlayback(playing, failed, unavailable) && <button type="button" className={styles.playButton} disabled={!videoUrl} onClick={() => {
+          setActive(true)
+          const element = video.current
+          if (element && videoUrl) {
+            element.muted = true
+            void element.play().catch(() => {})
+          }
+        }}>Reproduzir vídeo do prédio</button>}
         <div className={styles.scrollIndicator}>
           <span>Deslize para explorar</span>
           <div className={styles.scrollArrow}>↓</div>

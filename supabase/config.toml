@@ -21,3 +21,6 @@ verify_jwt = false
 [functions.verify-recaptcha]
 verify_jwt = false
 
+[functions.drone-video-url]
+verify_jwt = false
+

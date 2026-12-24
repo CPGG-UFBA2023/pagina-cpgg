@@ -4,10 +4,28 @@ import { Middle } from './components/Middle/'
 import { VideoSection } from './components/VideoSection/'
 import styles from './Home.module.css'
 import { NewYearGreeting } from './components/NewYearGreeting'
+import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query'
+import { supabase } from '@/integrations/supabase/client'
 
-const DRONE_VIDEO_URL = "https://kbxdwrvxrnfkqvpselwz.supabase.co/storage/v1/object/sign/VANT-photos/CPGG%20-%20DRONE_compressed.mp4?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV80YjM3OGVhNS01NDYxLTQwNGItYTcxOS0wNDZmNTljMTY5OGEiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJWQU5ULXBob3Rvcy9DUEdHIC0gRFJPTkVfY29tcHJlc3NlZC5tcDQiLCJpYXQiOjE3NjUxNDQ4OTEsImV4cCI6MTc5NjY4MDg5MX0._8lym16pk62x1adpIo0Jrc-YLWGsSifF7BNic9y8yDk"
+
+const droneQueryClient = new QueryClient()
 
 export function Home() {
+  return <QueryClientProvider client={droneQueryClient}><HomeContent /></QueryClientProvider>
+}
+
+function HomeContent() {
+  const drone = useQuery({
+    queryKey: ['home-drone-video-url'],
+    queryFn: async () => {
+      const { data, error } = await supabase.functions.invoke('drone-video-url')
+      if (error || typeof data?.url !== 'string') throw new Error('Vídeo indisponível')
+      return data.url as string
+    },
+    staleTime: 25 * 60 * 1000,
+    refetchInterval: 30 * 60 * 1000,
+    retry: 1,
+  })
   return (
     <div className={`home-page-container ${styles.Container}`}>
       <NewYearGreeting />
@@ -15,7 +33,7 @@ export function Home() {
       
       {/* Video Section - Full Screen */}
       <section className={styles.videoSection}>
-        <VideoSection videoUrl={DRONE_VIDEO_URL} />
+        <VideoSection videoUrl={drone.data} unavailable={drone.isError} onRetry={() => { void drone.refetch() }} />
       </section>
       
       {/* Content Section */}
