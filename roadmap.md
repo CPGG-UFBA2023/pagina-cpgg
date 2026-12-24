@@ -65,7 +65,7 @@
 # Abertura Feliz 2027
 
 - [x] Adicionar fogos de artifício e saudação por cinco segundos na página inicial
-- [x] Encerrar automaticamente após 02/01/2027 no horário da Bahia
+- [x] Encerrar automaticamente após 10/01/2027 no horário da Bahia
 - [x] Verificar animação, encerramento e telas pequenas
 
 # Carregamento da página inicial
