@@ -44,7 +44,7 @@ export function PresentationMode({ onClose }: Props) {
   useEffect(() => {
     supabase
       .from('news')
-      .select('*')
+      .select('id,title,content,photo1_url,photo2_url,photo3_url,cover_photo_number')
       .order('created_at', { ascending: false })
       .then(({ data }) => setNews(data || []))
   }, [])

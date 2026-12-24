@@ -1,3 +1,6 @@
+import { useEffect, useRef, useState } from 'react'
+import buildingAsset from '@/assets/cpgg-building-aerial.jpg.asset.json'
+import { shouldAutoplayDrone } from './playback'
 import styles from './VideoSection.module.css'
 
 interface VideoSectionProps {
@@ -5,19 +8,61 @@ interface VideoSectionProps {
 }
 
 export function VideoSection({ videoUrl }: VideoSectionProps) {
+  const container = useRef<HTMLDivElement>(null)
+  const video = useRef<HTMLVideoElement>(null)
+  const [active, setActive] = useState(false)
+  const [inView, setInView] = useState(false)
+  const [pageVisible, setPageVisible] = useState(true)
+  const [ready, setReady] = useState(false)
+  const [failed, setFailed] = useState(false)
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.05 })
+    if (container.current) observer.observe(container.current)
+    const visibility = () => setPageVisible(document.visibilityState === 'visible')
+    document.addEventListener('visibilitychange', visibility)
+    visibility()
+    return () => { observer.disconnect(); document.removeEventListener('visibilitychange', visibility) }
+  }, [])
+
+  useEffect(() => {
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection
+    if (!inView || !pageVisible || active || !shouldAutoplayDrone(connection?.saveData, connection?.effectiveType, window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return
+    // Let the page's critical images and scripts finish before requesting the movie.
+    let timer: number
+    const start = () => { timer = window.setTimeout(() => setActive(true), 1200) }
+    if (document.readyState === 'complete') start()
+    else window.addEventListener('load', start, { once: true })
+    return () => { window.removeEventListener('load', start); window.clearTimeout(timer) }
+  }, [inView, pageVisible, active])
+
+  useEffect(() => {
+    const element = video.current
+    if (!element || !active || failed) return
+    if (inView && pageVisible) void element.play().catch(() => { /* Poster and play control remain available. */ })
+    else element.pause()
+  }, [active, inView, pageVisible, failed])
+
   return (
-    <div className={styles.videoContainer}>
-      <video
+    <div ref={container} className={styles.videoContainer} data-testid="drone-section">
+      <img className={styles.poster} src={buildingAsset.url} alt="Vista aérea do prédio do CPGG" fetchPriority="high" decoding="async" />
+      {active && !failed && <video
+        ref={video}
+        data-testid="drone-video"
         className={styles.video}
-        autoPlay
+        style={{ opacity: ready ? 1 : 0 }}
+        preload="none"
         muted
         loop
         playsInline
+        onLoadedData={() => setReady(true)}
+        onError={() => setFailed(true)}
+        src={videoUrl}
       >
-        <source src={videoUrl} type="video/mp4" />
         Seu navegador não suporta vídeos HTML5.
-      </video>
+      </video>}
       <div className={styles.overlay}>
+        {!failed && (!active || !ready) && <button type="button" className={styles.playButton} onClick={() => { setActive(true); void video.current?.play().catch(() => {}) }}>Reproduzir vídeo do prédio</button>}
         <div className={styles.scrollIndicator}>
           <span>Deslize para explorar</span>
           <div className={styles.scrollArrow}>↓</div>

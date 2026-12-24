@@ -1,11 +1,12 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { supabase } from '@/integrations/supabase/client'
 import { ChevronLeft, ChevronRight, Pause, Play, Presentation } from 'lucide-react'
 import styles from './middle.module.css'
 import earth from '../../../../assets/earth-photos.jpg'
-import { PresentationMode } from '../PresentationMode'
 import { useLanguage } from '@/contexts/LanguageContext'
+
+const PresentationMode = lazy(() => import('../PresentationMode').then(module => ({ default: module.PresentationMode })))
 
 interface NewsArticle {
   id: string
@@ -66,7 +67,7 @@ export function Middle() {
     try {
       const { data, error } = await supabase
         .from('news')
-        .select('*')
+        .select('id,title,content,photo1_url,photo2_url,photo3_url,cover_photo_number,news_position,archive_number')
         .in('news_position', ['News1', 'News2', 'News3'])
         .order('created_at', { ascending: false })
 
@@ -143,7 +144,7 @@ export function Middle() {
         
         {/* Earth image - visible beside phrase on mobile, separate on desktop */}
         <div className={styles.earthMobile}>
-          <img src={earth} alt="Earth" className={styles.earthImageMobile} />
+          <img src={earth} alt="Earth" className={styles.earthImageMobile} loading="lazy" decoding="async" />
         </div>
       </div>
 
@@ -157,6 +158,8 @@ export function Middle() {
                   src={getCoverImageUrl(currentArticle) || fallbackImages[currentIndex % 3]} 
                   alt={currentArticle.title}
                   className={styles.newsImage}
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
               <div className={styles.newsContent}>
@@ -224,11 +227,11 @@ export function Middle() {
         </button>
       </div>
 
-      {showPresentation && <PresentationMode onClose={() => setShowPresentation(false)} />}
+      {showPresentation && <Suspense fallback={<div role="status">{t('news.loading')}</div>}><PresentationMode onClose={() => setShowPresentation(false)} /></Suspense>}
 
       {/* Earth image - desktop only */}
       <div className={styles.earthContainer}>
-        <img src={earth} alt="Earth" className={styles.earthImage} />
+        <img src={earth} alt="Earth" className={styles.earthImage} loading="lazy" decoding="async" />
       </div>
     </div>
   )

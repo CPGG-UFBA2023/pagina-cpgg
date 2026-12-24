@@ -67,3 +67,11 @@
 - [x] Adicionar fogos de artifício e saudação por cinco segundos na página inicial
 - [x] Encerrar automaticamente após 02/01/2027 no horário da Bahia
 - [x] Verificar animação, encerramento e telas pequenas
+
+# Carregamento da página inicial
+
+- [x] Priorizar capa leve e adiar o vídeo até o carregamento inicial
+- [x] Pausar o vídeo fora da tela e evitar início automático em conexões lentas
+- [x] Adiar imagens abaixo da capa e o modo de apresentação
+- [x] Verificar a página no computador e no celular
+- [ ] Comprimir o vídeo original — depende de um arquivo ou link válido; o atual está vencido e o arquivo não está acessível
