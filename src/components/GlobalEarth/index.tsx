@@ -43,7 +43,9 @@ export function GlobalEarth() {
   const isResearcherProfile = /^\/researchers\/(personal|dynamic)\//i.test(location.pathname)
   const isHistoryViewPage = ['/history/view', '/history/instituto', '/history/documentossede'].includes(location.pathname.toLowerCase())
 
-  const shouldHide = hideOnRoutes.includes(location.pathname) || isPhotoSubPage || isNewsPage || isLaigaRepo || isLabMainPage || isSpacePage || isRepairsPage || isLabReservationPage || isCpggPage || isHistoryViewPage || isResearcherProfile
+  const isReportsPage = location.pathname.toLowerCase().startsWith('/productivity-reports')
+
+  const shouldHide = isReportsPage || hideOnRoutes.includes(location.pathname) || isPhotoSubPage || isNewsPage || isLaigaRepo || isLabMainPage || isSpacePage || isRepairsPage || isLabReservationPage || isCpggPage || isHistoryViewPage || isResearcherProfile
 
   
   if (shouldHide) {

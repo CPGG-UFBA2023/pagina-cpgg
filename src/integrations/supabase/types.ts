@@ -633,6 +633,40 @@ export type Database = {
         }
         Relationships: []
       }
+      productivity_reports: {
+        Row: {
+          cover_path: string | null
+          created_at: string
+          end_year: number
+          id: string
+          pdf_path: string
+          start_year: number
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          cover_path?: string | null
+          created_at?: string
+          end_year: number
+          id?: string
+          pdf_path: string
+          start_year: number
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          cover_path?: string | null
+          created_at?: string
+          end_year?: number
+          id?: string
+          pdf_path?: string
+          start_year?: number
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       regulations: {
         Row: {
           created_at: string

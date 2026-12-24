@@ -114,6 +114,8 @@ import { EquipamentosLaiga } from './pages/Adm/Coordenacao/EquipamentosLaiga'
 import { EquipamentosLabs } from './pages/Adm/Coordenacao/EquipamentosLabs'
 import { RepairStats } from './pages/Adm/RepairStats'
 import { ResearchProjects } from './pages/ResearchProjects'
+import { ProductivityReports } from './pages/ProductivityReports'
+import { ProductivityReportViewer } from './pages/ProductivityReports/Viewer'
 import { RepairsServices } from './pages/Repairs'
 import { Panorama360 } from './pages/Panorama360'
 import { Solicitacoes } from './pages/Solicitacoes'
@@ -232,6 +234,8 @@ export function Router() {
          <Route path='/Regulations' element={<Regulations />} />
          <Route path='/atas' element={<Atas />} />
          <Route path='/research-projects' element={<ResearchProjects />} />
+         <Route path='/productivity-reports' element={<ProductivityReports />} />
+         <Route path='/productivity-reports/:id' element={<ProductivityReportViewer />} />
          <Route path='/Photos' element={<Photos />} />
         <Route path='/Photos/HistoricalPhotos' element={<HP />} />  
         <Route path='/Photos/HistoricalPhotos/Yeda' element={<Yeda />} />  

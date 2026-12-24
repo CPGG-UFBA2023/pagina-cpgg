@@ -108,9 +108,9 @@ export function NewsDynamic() {
             {(news.external_link || pdfs.length > 0) && (
               <div className={styles.attachments}>
                 {news.external_link && (
-                  <a href={news.external_link} target="_blank" rel="noopener noreferrer" className={styles.attachmentLink}>
+                  <a href={news.external_link} target={news.external_link.startsWith('/') ? undefined : "_blank"} rel="noopener noreferrer" className={styles.attachmentLink}>
                     <ExternalLink size={18} />
-                    <span>{t('news.externalLink')}</span>
+                    <span>{t(news.external_link.includes('/productivity-reports/') ? 'news.reportLink' : 'news.externalLink')}</span>
                   </a>
                 )}
                 {pdfs.map((pdf, index) => (

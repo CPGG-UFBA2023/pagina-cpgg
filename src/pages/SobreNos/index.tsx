@@ -32,6 +32,12 @@ export function SobreNos() {
             </div>
           </Link>
 
+          <Link className={styles.card} to="/productivity-reports">
+            <div className={styles.reportsButton}>
+              <h2>{t('nav.productivityReports')}</h2>
+            </div>
+          </Link>
+
           <Link className={styles.card} to="/production">
             <div className={styles.productionButton}>
               <h2>{t('nav.scientificProduction')}</h2>

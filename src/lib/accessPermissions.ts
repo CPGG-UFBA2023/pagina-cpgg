@@ -1,10 +1,11 @@
-export type PermissionKey = 'atas' | 'news' | 'photos' | 'calendars' | 'publications' | 'projects' | 'regulations' | 'history' | 'tcc' | 'laboratories' | 'equipment' | 'repository' | 'reservations' | 'people' | 'access'
+export type PermissionKey = 'atas' | 'news' | 'photos' | 'calendars' | 'publications' | 'projects' | 'reports' | 'regulations' | 'history' | 'tcc' | 'laboratories' | 'equipment' | 'repository' | 'reservations' | 'people' | 'access'
 type PermissionItem = readonly [PermissionKey, string, string]
 export const permissionGroups: ReadonlyArray<{ label: string; items: ReadonlyArray<PermissionItem> }> = [
   { label: 'Conteúdo do site', items: [
     ['atas', 'Atas', '/atas'], ['news', 'Notícias', '/adm/coordenacao/dashboard'],
     ['photos', 'Fotos e álbuns', '/Photos'], ['calendars', 'Calendários', '/recipes/calendars'],
     ['publications', 'Publicações', '/production'], ['projects', 'Projetos', '/research-projects'],
+    ['reports', 'Relatórios de produtividade', '/productivity-reports'],
     ['regulations', 'Normas', '/Regulations'], ['history', 'História', '/history'], ['tcc', 'TCCs', '/tcc-geofisica'],
   ] },
   { label: 'Laboratórios', items: [

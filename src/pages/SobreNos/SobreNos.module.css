@@ -67,6 +67,7 @@
 .institutionButton,
 .personnelButton,
 .projectsButton,
+.reportsButton,
 .productionButton,
 .recipesButton,
 .mapButton {
@@ -101,6 +102,11 @@
     url('/src/components/Figures/books.jpg') center/cover;
 }
 
+.reportsButton {
+  background: linear-gradient(135deg, rgba(20,2,36,0.85), rgba(89,44,187,0.85)),
+    url('/src/components/Figures/books.jpg') center/cover;
+}
+
 .productionButton {
   background: linear-gradient(135deg, rgba(2,36,20,0.85), rgba(9,121,60,0.85)),
     url('/src/components/Figures/laws.jpg') center/cover;
@@ -119,6 +125,7 @@
 .institutionButton h2,
 .personnelButton h2,
 .projectsButton h2,
+.reportsButton h2,
 .productionButton h2,
 .recipesButton h2,
 .mapButton h2 {
@@ -163,6 +170,8 @@
   .institutionButton,
   .personnelButton,
   .projectsButton,
+  .reportsButton,
+.reportsButton,
   .productionButton,
   .recipesButton,
   .mapButton {

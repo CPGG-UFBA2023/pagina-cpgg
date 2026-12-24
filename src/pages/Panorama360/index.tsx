@@ -257,6 +257,11 @@ export function Panorama360() {
                       </NavLink>
                     </li>
                     <li>
+                      <NavLink to='/productivity-reports' className={headerStyles.navLink} onClick={closeAllMenus}>
+                        {t('nav.productivityReports')}
+                      </NavLink>
+                    </li>
+                    <li>
                       <NavLink to='/production' className={headerStyles.navLink} onClick={closeAllMenus}>
                         {t('nav.scientificProduction')}
                       </NavLink>

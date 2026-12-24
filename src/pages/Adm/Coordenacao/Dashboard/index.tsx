@@ -9,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { useToast } from '@/hooks/use-toast'
 import { supabase } from '@/integrations/supabase/client'
 import { PhotoDropZone } from '@/components/PhotoDropZone'
+import { bienniumLabel, listReports, reportLinkPath, type ProductivityReport } from '@/lib/productivityReports'
 import { UserCheck, Settings, Users, FlaskConical, LogOut, Newspaper, FileText, BookOpen, UserMinus, Image, Calendar, FileSpreadsheet, ClipboardList, HelpCircle } from 'lucide-react'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import logocpgg from '@/assets/cpgg-logo.jpg'
@@ -71,6 +72,8 @@ export function CoordenacaoDashboard() {
   const [carouselNews, setCarouselNews] = useState<{ id: string; title: string; news_position: string }[]>([])
   const [selectedCarouselNewsId, setSelectedCarouselNewsId] = useState<string>('')
   const [newsExternalLink, setNewsExternalLink] = useState<string>('')
+  const [productivityReports, setProductivityReports] = useState<ProductivityReport[]>([])
+  useEffect(() => { listReports().then(setProductivityReports).catch(() => setProductivityReports([])) }, [])
   const [newsPdfFile1, setNewsPdfFile1] = useState<File | null>(null)
   const [newsPdfTitle1, setNewsPdfTitle1] = useState<string>('')
   const [newsPdfFile2, setNewsPdfFile2] = useState<File | null>(null)
@@ -1576,11 +1579,25 @@ export function CoordenacaoDashboard() {
               <label htmlFor="news-link">Link Externo (opcional):</label>
               <Input
                 id="news-link"
-                type="url"
+                type="text"
                 value={newsExternalLink}
                 onChange={(e) => setNewsExternalLink(e.target.value)}
                 placeholder="https://exemplo.com/artigo"
               />
+              {productivityReports.length > 0 && (
+                <Select value="" onValueChange={(id) => setNewsExternalLink(reportLinkPath(id))}>
+                  <SelectTrigger className={styles.selectTrigger} aria-label="Usar um relatório de produtividade como link">
+                    <SelectValue placeholder="Ou escolha um relatório de produtividade…" />
+                  </SelectTrigger>
+                  <SelectContent className="bg-white text-black border border-gray-300 z-[9999]">
+                    {productivityReports.map((report) => (
+                      <SelectItem key={report.id} value={report.id} className="text-black hover:bg-gray-100 cursor-pointer">
+                        Relatório de Produtividade {bienniumLabel(report)}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              )}
             </div>
             {[1, 2, 3].map((num) => {
               const file = num === 1 ? newsPdfFile1 : num === 2 ? newsPdfFile2 : newsPdfFile3

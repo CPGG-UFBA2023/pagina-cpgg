@@ -224,6 +224,11 @@ export function Header() {
                     </NavLink>
                   </li>
                   <li>
+                    <NavLink to='/productivity-reports' className={styles.navLink} onClick={closeAllMenus}>
+                      {t('nav.productivityReports')}
+                    </NavLink>
+                  </li>
+                  <li>
                     <NavLink to='/production' className={styles.navLink} onClick={closeAllMenus}>
                       {t('nav.scientificProduction')}
                     </NavLink>
