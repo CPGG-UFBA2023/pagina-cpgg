@@ -17,10 +17,12 @@ import {
   REPORTS_BUCKET, bienniumError, bienniumLabel, listReports, reportLinkPath, type ProductivityReport,
 } from '@/lib/productivityReports'
 import { renderPdfCover } from './pdfCover'
+import { useHeaderOffset } from './useHeaderOffset'
 import styles from './ProductivityReports.module.css'
 
 export function ProductivityReports() {
   const { t } = useLanguage()
+  const headerOffset = useHeaderOffset()
   const { toast } = useToast()
   const { permissions } = useAccessPermissions()
   const [reports, setReports] = useState<ProductivityReport[]>([])
@@ -136,7 +138,7 @@ export function ProductivityReports() {
   return (
     <div className={styles.page}>
       <Header />
-      <main className={`${styles.main} productivity-reports-page`}>
+      <main className={`${styles.main} productivity-reports-page`} style={{ paddingTop: headerOffset }}>
         <div className={styles.heading}>
           <h1>{t('reports.title')}</h1>
           <p>{t('reports.subtitle')}</p>

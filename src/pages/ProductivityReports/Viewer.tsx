@@ -7,6 +7,7 @@ import { useLanguage } from '@/contexts/LanguageContext'
 import { supabase } from '@/integrations/supabase/client'
 import { bienniumLabel, reportFileName, signedReportUrl, type ProductivityReport } from '@/lib/productivityReports'
 import { pdfjsLib } from './pdfCover'
+import { useHeaderOffset } from './useHeaderOffset'
 import styles from './ProductivityReports.module.css'
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
@@ -14,6 +15,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 export function ProductivityReportViewer() {
   const { id } = useParams()
   const { t } = useLanguage()
+  const headerOffset = useHeaderOffset()
   const [report, setReport] = useState<ProductivityReport | null>(null)
   const [viewUrl, setViewUrl] = useState('')
   const [downloadUrl, setDownloadUrl] = useState('')
@@ -109,7 +111,7 @@ export function ProductivityReportViewer() {
   return (
     <div className={styles.page}>
       <Header />
-      <main className={`${styles.main} productivity-reports-page`}>
+      <main className={`${styles.main} productivity-reports-page`} style={{ paddingTop: headerOffset }}>
         <div className={styles.toolbar}>
           <Link to="/productivity-reports" className={styles.back}>
             <ArrowLeft size={16} /> {t('reports.back')}
