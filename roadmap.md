@@ -95,8 +95,8 @@
 - [x] Manter frase institucional e planeta em uma faixa separada
 - [x] Conferir computador, celular e transição suave
 
-# Abertura com vídeo e Terra
+# Abertura separada do conteúdo inicial
 
-- [x] Colocar vídeo à esquerda e Terra com frase à direita antes das notícias
-- [x] Empilhar vídeo, Terra e notícias no celular sem recortes
-- [x] Conferir composição, reprodução e notícias no navegador
+- [x] Mostrar vídeo sozinho com “Clique para entrar”, mantendo os fogos antes
+- [x] Após o clique, retirar o vídeo e mostrar Terra com frase acima das notícias
+- [x] Conferir abertura, entrada, notícias e telas pequenas no navegador

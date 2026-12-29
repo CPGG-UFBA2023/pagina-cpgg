@@ -8,9 +8,16 @@
   background: hsl(var(--primary));
 }
 
+.videoOpening {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  z-index: 10000;
+  overflow: hidden;
+}
 .opening {
-  display: grid;
-  grid-template-columns: 3fr 2fr;
+  display: block;
   width: calc(100% - 64px);
   max-width: 1240px;
   margin-inline: auto;
@@ -18,37 +25,30 @@
   flex: 0 0 auto;
   min-width: 0;
 }
-.videoSection {
-  position: relative;
-  height: clamp(460px, 42vw, 560px);
-  min-width: 0;
-  overflow: hidden;
-  border-radius: 18px;
-  border: 1px solid hsl(var(--primary-foreground) / .18);
-}
 .earthSection {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
   min-width: 0;
-  padding: 28px;
-  gap: 16px;
+  padding: clamp(28px, 4vw, 56px);
+  gap: clamp(32px, 7vw, 100px);
   border: 1px solid hsl(var(--primary-foreground) / .15);
   border-radius: 18px;
   background: radial-gradient(ellipse at top, hsl(var(--admin-accent) / .28), transparent 75%);
   color: hsl(var(--primary-foreground));
 }
 .earthImage {
-  width: clamp(160px, 17vw, 225px);
+  width: clamp(180px, 25vw, 320px);
   height: auto;
   aspect-ratio: 1;
   object-fit: contain;
   border-radius: 50%;
   filter: drop-shadow(0 0 28px hsl(var(--admin-accent) / .35));
 }
-.phrase { text-align: center; max-width: 350px; }
+.phrase { text-align: left; max-width: 450px; }
 .phrase h1 { margin: 0; line-height: 1.08; font-weight: 500; }
+.phrase h1:focus { outline: none; }
 .phrase h1 strong { display: block; font-size: clamp(3rem, 4.8vw, 4.5rem); letter-spacing: -.04em; }
 .phrase h1 span { display: block; font-size: clamp(1.5rem, 2.5vw, 2.25rem); margin-top: 6px; }
 .phrase p { font-size: clamp(.95rem, 1.3vw, 1.15rem); line-height: 1.65; margin: 18px 0 0; color: hsl(var(--primary-foreground) / .8); }
@@ -78,8 +78,7 @@
   bottom: auto;
 }
 @media (max-width: 760px) {
-  .opening { grid-template-columns: 1fr; width: calc(100% - 32px); gap: 18px; }
-  .videoSection { height: clamp(240px, 58vw, 380px); }
+  .opening { width: calc(100% - 32px); }
   .earthSection { flex-direction: row; gap: 20px; padding: 28px 20px; }
   .earthImage { width: clamp(120px, 27vw, 180px); flex-shrink: 0; }
   .phrase { text-align: left; }

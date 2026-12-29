@@ -7,9 +7,10 @@ interface VideoSectionProps {
   videoUrl?: string
   unavailable?: boolean
   onRetry?: () => void
+  onEnter: () => void
 }
 
-export function VideoSection({ videoUrl, unavailable, onRetry }: VideoSectionProps) {
+export function VideoSection({ videoUrl, unavailable, onRetry, onEnter }: VideoSectionProps) {
   const container = useRef<HTMLDivElement>(null)
   const video = useRef<HTMLVideoElement>(null)
   const [active, setActive] = useState(false)
@@ -80,10 +81,7 @@ export function VideoSection({ videoUrl, unavailable, onRetry }: VideoSectionPro
             void element.play().catch(() => {})
           }
         }}>Reproduzir vídeo do prédio</button>}
-        <div className={styles.scrollIndicator}>
-          <span>Deslize para explorar</span>
-          <div className={styles.scrollArrow}>↓</div>
-        </div>
+        <button type="button" className={styles.enterButton} onClick={onEnter}>Clique para entrar <span aria-hidden="true">→</span></button>
       </div>
     </div>
   )
