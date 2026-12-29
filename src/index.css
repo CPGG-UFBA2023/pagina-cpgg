@@ -171,7 +171,7 @@ All colors MUST be HSL.
   }
 
   /* Main app container */
-  body > div:not(.sign):not(:has(.sign)):not(.productivity-report-dialog) {
+  body > div:not(.sign):not(:has(.sign)):not(:has(.home-page-container)):not(.productivity-report-dialog) {
     height: 100vh !important;
     display: flex !important;
     flex-direction: column !important;
@@ -223,7 +223,7 @@ All colors MUST be HSL.
   }
 
   /* Main content area should be scrollable and fill remaining space */
-  main:not(.middle):not(.cpgg):not(.history):not(.regulations):not(.photos):not(.map):not(.success):not(.receipt):not(.contact):not(.recipes):not(.calendars):not(.spaces):not(.repairs),
+  main:not(.home-main):not(.middle):not(.cpgg):not(.history):not(.regulations):not(.photos):not(.map):not(.success):not(.receipt):not(.contact):not(.recipes):not(.calendars):not(.spaces):not(.repairs),
   .main-content {
     flex: 1 !important;
     overflow-y: auto !important;
@@ -699,18 +699,19 @@ All colors MUST be HSL.
     margin: 0 !important;
   }
 }
-/* Página inicial em telas de celular/tablet: rolagem natural, sem clipping
+/* Página inicial em todas as telas: rolagem natural, sem clipping
    e sem sobreposição entre conteúdo e rodapé. */
-@media (max-width: 1024px) {
+@layer base {
   html:has(.home-page-container),
-  body:has(.home-page-container) {
+  body:has(.home-page-container):has(.home-page-container) {
     height: auto !important;
     max-height: none !important;
     overflow-y: auto !important;
     overflow-x: hidden !important;
   }
 
-  body:has(.home-page-container) > div,
+  body:has(.home-page-container) #root,
+  body:has(.home-page-container):has(.home-page-container) > div,
   body:has(.home-page-container) > div > .home-page-container,
   .home-page-container {
     height: auto !important;

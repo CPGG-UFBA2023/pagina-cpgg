@@ -100,3 +100,9 @@
 - [x] Mostrar vídeo sozinho com “Clique para entrar”, mantendo os fogos antes
 - [x] Após o clique, retirar o vídeo e mostrar Terra com frase acima das notícias
 - [x] Conferir abertura, entrada, notícias e telas pequenas no navegador
+
+# Adaptação da página inicial a diferentes telas
+
+- [x] Ajustar Terra e frase, notícias e controles para telas estreitas
+- [x] Ajustar fogos e botão de entrada para celulares na horizontal
+- [x] Conferir telas de 320 a 2560 pixels, rotação, ampliação e navegação

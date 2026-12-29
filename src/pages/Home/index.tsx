@@ -65,7 +65,7 @@ function HomeContent() {
       
       {/* Content Section */}
       <section className={styles.contentSection}>
-        <main className={`middle ${styles.middle}`}>
+        <main className={`home-main ${styles.middle}`}>
           <Middle />
         </main>
       </section>

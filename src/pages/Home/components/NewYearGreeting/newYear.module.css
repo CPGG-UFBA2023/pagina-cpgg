@@ -22,3 +22,10 @@
 @keyframes greetingEnter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes greetingExit { to { opacity: 0; visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { .greeting, .message { animation: none; } }
+@media (max-height: 500px) {
+  .message { padding: 12px 20px 60px; }
+  .message h2 { margin: 10px 0; }
+  .message h2 span { font-size: clamp(1.75rem, 9dvh, 3rem); }
+  .message h2 strong { font-size: clamp(3rem, 25dvh, 7rem); }
+  .skip { bottom: max(12px, env(safe-area-inset-bottom)); }
+}

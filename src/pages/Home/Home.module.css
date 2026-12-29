@@ -48,7 +48,7 @@
   border-radius: 50%;
   filter: drop-shadow(0 0 28px hsl(var(--admin-accent) / .35));
 }
-.phrase { text-align: left; max-width: 450px; }
+.phrase { text-align: left; max-width: 450px; min-width: 0; overflow-wrap: anywhere; }
 .phrase h1 { margin: 0; line-height: 1.08; font-weight: 500; }
 .phrase h1:focus { outline: none; }
 .phrase h1 strong { display: block; font-size: clamp(3.5rem, 6vw, 6.25rem); letter-spacing: -.04em; }
@@ -101,3 +101,10 @@
   .earthImage { width: 100px; }
   .phrase p { font-size: .85rem; }
 }
+@media (max-width: 480px) {
+  .earthSection { flex-direction: column; text-align: center; gap: 16px; padding: 24px 18px; }
+  .earthImage { width: clamp(140px, 45vw, 190px); }
+  .phrase { text-align: center; width: 100%; }
+  .phrase p { font-size: 1rem; line-height: 1.5; }
+}
+.Container footer { flex-shrink: 0 !important; max-height: none !important; }
