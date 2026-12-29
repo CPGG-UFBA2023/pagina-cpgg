@@ -88,3 +88,9 @@
 - [x] Reorganizar capas, títulos e controles do destaque na página inicial
 - [x] Criar transição suave sem alteração da altura entre notícias
 - [x] Verificar enquadramento, navegação e telas pequenas no navegador
+
+# Destaque amplo das notícias
+
+- [x] Dar às notícias uma seção própria larga, com imagem e texto lado a lado
+- [x] Manter frase institucional e planeta em uma faixa separada
+- [x] Conferir computador, celular e transição suave

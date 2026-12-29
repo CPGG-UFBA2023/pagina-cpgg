@@ -107,8 +107,8 @@
   }
 }
 
-/* Mobile/tablet: seções empilhadas sem encolher nem recortar conteúdo */
-@media (max-width: 1200px) {
+/* News and institutional rows must grow without clipping at every width. */
+@media (min-width: 0px) {
   .Container {
     height: auto !important;
     max-height: none !important;
@@ -127,10 +127,17 @@
     overflow: visible !important;
   }
 
-  .middle {
+  .middle.middle {
     flex: 0 0 auto !important;
     height: auto !important;
     max-height: none !important;
     overflow: visible !important;
   }
+}
+
+/* Keep header utility hit areas within their visible controls on the home page. */
+.Container header [class*="languageContainer"] {
+  height: auto !important;
+  min-height: 0 !important;
+  bottom: auto;
 }

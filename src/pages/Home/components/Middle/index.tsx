@@ -121,10 +121,7 @@ export function Middle() {
 
   return (
     <div className={styles.middleWrapper}>
-      {/* Desktop: News on left, static text center, earth right */}
-      {/* Mobile: Phrase+Earth section, then news section */}
-      
-      {/* Static phrase section with Earth on mobile */}
+      {/* Institutional phrase in its own row below the news */}
       <div className={styles.phraseSection}>
         <div className={styles.static}>
           <strong>Earth</strong>
@@ -195,10 +192,7 @@ export function Middle() {
 
       {showPresentation && <Suspense fallback={<div role="status">{t('news.loading')}</div>}><PresentationMode onClose={() => setShowPresentation(false)} /></Suspense>}
 
-      {/* Earth image - desktop only */}
-      <div className={styles.earthContainer}>
-        <img src={earth} alt="Earth" className={styles.earthImage} loading="lazy" decoding="async" />
-      </div>
+
     </div>
   )
 }
