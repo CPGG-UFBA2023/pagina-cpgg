@@ -82,3 +82,9 @@
 - [x] Substituir endereço vencido por acesso renovado automaticamente
 - [x] Manter reprodução manual quando o dispositivo bloqueia o início automático
 - [x] Verificar reprodução real no computador e em tela de celular
+
+# Apresentação das notícias
+
+- [x] Reorganizar capas, títulos e controles do destaque na página inicial
+- [x] Criar transição suave sem alteração da altura entre notícias
+- [x] Verificar enquadramento, navegação e telas pequenas no navegador

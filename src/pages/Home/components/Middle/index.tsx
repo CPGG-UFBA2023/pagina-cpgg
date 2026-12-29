@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { supabase } from '@/integrations/supabase/client'
-import { ChevronLeft, ChevronRight, Pause, Play, Presentation } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Pause, Play, Presentation, ArrowUpRight, Newspaper } from 'lucide-react'
 import styles from './middle.module.css'
 import earth from '../../../../assets/earth-photos.jpg'
 import { useLanguage } from '@/contexts/LanguageContext'
@@ -61,7 +61,7 @@ export function Middle() {
     }, 5000)
 
     return () => clearInterval(interval)
-  }, [isPlaying, newsArticles.length])
+  }, [isPlaying, newsArticles.length, currentIndex])
 
   const fetchNews = async () => {
     try {
@@ -112,18 +112,12 @@ export function Middle() {
     setIsPlaying((prev) => !prev)
   }
 
-  const fallbackImages = [
-    '../../../../components/Figures/news1.png',
-    '../../../../components/Figures/news2.png',
-    '../../../../components/Figures/news3.png'
-  ]
-
   if (loading) {
     return <div className={styles.loading}>{t('news.loading')}</div>
   }
 
   const displayArticles = newsArticles.length > 0 ? newsArticles : []
-  const currentArticle = displayArticles[currentIndex]
+  const activeIndex = currentIndex % Math.max(1, displayArticles.length)
 
   return (
     <div className={styles.middleWrapper}>
@@ -149,83 +143,55 @@ export function Middle() {
       </div>
 
       {/* News carousel section */}
-      <div className={styles.carouselContainer}>
-        {currentArticle && (
-          <Link to={getNewsRoute(currentArticle)} className={styles.newsLink}>
-            <div className={styles.newsCard}>
-              <div className={styles.imageWrapper}>
-                <img 
-                  src={getCoverImageUrl(currentArticle) || fallbackImages[currentIndex % 3]} 
-                  alt={currentArticle.title}
-                  className={styles.newsImage}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div className={styles.newsContent}>
-                <h2 className={styles.newsTitle}>{currentArticle.title}</h2>
-                <p className={styles.newsDescription}>
-                  {stripHtml(currentArticle.content).substring(0, 150)}...
-                </p>
-              </div>
-            </div>
-          </Link>
-        )}
-
-        {displayArticles.length > 1 && (
-          <>
-            <button 
-              onClick={handlePrevious} 
-              className={`${styles.navButton} ${styles.navButtonLeft}`}
-              aria-label={t('news.previous')}
-            >
-              <ChevronLeft size={32} />
-            </button>
-
-            <button 
-              onClick={handleNext} 
-              className={`${styles.navButton} ${styles.navButtonRight}`}
-              aria-label={t('news.next')}
-            >
-              <ChevronRight size={32} />
-            </button>
-
-            <div className={styles.controls}>
-              <div className={styles.dots}>
-                {displayArticles.map((_, index) => (
-                  <button
-                    key={index}
-                    onClick={() => handleDotClick(index)}
-                    className={`${styles.dot} ${index === currentIndex ? styles.dotActive : ''}`}
-                    aria-label={`${t('news.goTo')} ${index + 1}`}
-                  />
-                ))}
-              </div>
-              <button 
-                onClick={togglePlayPause} 
-                className={styles.playPauseButton}
-                aria-label={isPlaying ? t('news.pause') : t('news.play')}
-              >
-                {isPlaying ? <Pause size={16} /> : <Play size={16} />}
-                <span>{isPlaying ? t('news.stop') : t('news.start')}</span>
-              </button>
-            </div>
-          </>
-        )}
-
-        <Link to="/News/Archive" className={styles.archiveLink}>
-          {t('news.viewAll')}
-        </Link>
-
-        <button
-          type="button"
-          className={styles.presentationButton}
-          onClick={() => setShowPresentation(true)}
-        >
-          <Presentation size={18} />
-          {t('news.presentationMode')}
-        </button>
-      </div>
+      <section className={styles.carouselContainer} aria-label={t('news.section')} aria-roledescription="carousel">
+        <div className={styles.sectionHeader}>
+          <span className={styles.eyebrow}>CPGG · UFBA</span>
+          <h2 className={styles.sectionTitle}>{t('news.section')}</h2>
+        </div>
+        <div className={styles.slides} aria-live={isPlaying ? 'off' : 'polite'}>
+          {displayArticles.map((article, index) => (
+            <Link key={article.id} to={getNewsRoute(article)}
+              className={`${styles.newsLink} ${index === activeIndex ? styles.activeSlide : ''}`}
+              aria-hidden={index !== activeIndex} tabIndex={index === activeIndex ? 0 : -1}>
+              <article className={styles.newsCard}>
+                <div className={styles.imageWrapper}>
+                  {getCoverImageUrl(article) ? <img src={getCoverImageUrl(article)!} alt={article.title}
+                    className={styles.newsImage} loading="lazy" decoding="async" /> :
+                    <div className={styles.noImage}><Newspaper size={48} strokeWidth={1} /><span>CPGG · UFBA</span></div>}
+                </div>
+                <div className={styles.newsContent}>
+                  <span className={styles.articleLabel}>{t('news.highlight')}</span>
+                  <h3 className={styles.newsTitle}>{article.title}</h3>
+                  <p className={styles.newsDescription}>{stripHtml(article.content)}</p>
+                  <span className={styles.readMore}>{t('news.readMore')}<ArrowUpRight size={18} /></span>
+                </div>
+              </article>
+            </Link>
+          ))}
+          {displayArticles.length === 0 && <p className={styles.empty}>{t('archive.empty')}</p>}
+        </div>
+        {displayArticles.length > 1 && <div className={styles.controls}>
+          <div className={styles.navigation}>
+            <button type="button" onClick={handlePrevious} className={styles.navButton} aria-label={t('news.previous')}><ChevronLeft size={20} /></button>
+            <span className={styles.counter}>{String(activeIndex + 1).padStart(2, '0')} <span>/ {String(displayArticles.length).padStart(2, '0')}</span></span>
+            <button type="button" onClick={handleNext} className={styles.navButton} aria-label={t('news.next')}><ChevronRight size={20} /></button>
+          </div>
+          <div className={styles.dots}>
+            {displayArticles.map((article, index) => <button type="button" key={article.id}
+              onClick={() => handleDotClick(index)} className={`${styles.dot} ${index === activeIndex ? styles.dotActive : ''}`}
+              aria-label={`${t('news.goTo')} ${index + 1}`} aria-current={index === activeIndex ? 'true' : undefined} />)}
+          </div>
+          <button type="button" onClick={togglePlayPause} className={styles.playPauseButton} aria-label={isPlaying ? t('news.pause') : t('news.play')}>
+            {isPlaying ? <Pause size={16} /> : <Play size={16} />}
+          </button>
+        </div>}
+        <div className={styles.newsActions}>
+          <Link to="/News/Archive" className={styles.archiveLink}>{t('news.viewAll')}</Link>
+          <button type="button" className={styles.presentationButton} onClick={() => setShowPresentation(true)}>
+            <Presentation size={17} />{t('news.presentationMode')}
+          </button>
+        </div>
+      </section>
 
       {showPresentation && <Suspense fallback={<div role="status">{t('news.loading')}</div>}><PresentationMode onClose={() => setShowPresentation(false)} /></Suspense>}
 
