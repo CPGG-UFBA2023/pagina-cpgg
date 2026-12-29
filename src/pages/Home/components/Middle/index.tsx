@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom'
 import { supabase } from '@/integrations/supabase/client'
 import { ChevronLeft, ChevronRight, Pause, Play, Presentation, ArrowUpRight, Newspaper } from 'lucide-react'
 import styles from './middle.module.css'
-import earth from '../../../../assets/earth-photos.jpg'
 import { useLanguage } from '@/contexts/LanguageContext'
 
 const PresentationMode = lazy(() => import('../PresentationMode').then(module => ({ default: module.PresentationMode })))
@@ -121,24 +120,6 @@ export function Middle() {
 
   return (
     <div className={styles.middleWrapper}>
-      {/* Institutional phrase in its own row below the news */}
-      <div className={styles.phraseSection}>
-        <div className={styles.static}>
-          <strong>Earth</strong>
-          <h1>is our Goal</h1>
-          <div className={styles.enjoy}>
-            <h1>Enjoy our best solutions for </h1>
-            <strong>scientific</strong>
-            <h1>and trade proposals</h1>
-          </div>
-        </div>
-        
-        {/* Earth image - visible beside phrase on mobile, separate on desktop */}
-        <div className={styles.earthMobile}>
-          <img src={earth} alt="Earth" className={styles.earthImageMobile} loading="lazy" decoding="async" />
-        </div>
-      </div>
-
       {/* News carousel section */}
       <section className={styles.carouselContainer} aria-label={t('news.section')} aria-roledescription="carousel">
         <div className={styles.sectionHeader}>

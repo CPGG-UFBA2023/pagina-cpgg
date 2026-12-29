@@ -82,24 +82,8 @@
 .presentationButton { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border: 1px solid hsl(var(--primary-foreground) / .25); border-radius: 8px; padding: .65rem .75rem; background: transparent; color: hsl(var(--primary-foreground)); font-size: .75rem; cursor: pointer; }
 .newsLink:focus-visible, .carouselContainer button:focus-visible, .archiveLink:focus-visible { outline: 3px solid hsl(var(--admin-accent)); outline-offset: 4px; }
 .empty { background: hsl(var(--card)); padding: 2rem; border-radius: 16px; }
-.phraseSection { display: flex; order: 2; align-items: center; justify-content: center; width: 100%; gap: 4rem; padding: 2rem 0; border-top: 1px solid hsl(var(--primary-foreground) / .12); }
-.static { color: hsl(var(--primary-foreground)); order: 2; text-align: center; font-size: clamp(1.5rem, 2.6vw, 2.8rem); line-height: 1.1; min-width: 0; }
-.static > strong { font-size: clamp(3.5rem, 6vw, 6.25rem); line-height: 1.6; background: -webkit-linear-gradient(#2c66b8, #8859ec); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-.enjoy { padding-top: 30px; line-height: 1.3; font-size: clamp(1rem, 1.7vw, 1.9rem); }
-.enjoy > strong { font-size: inherit; line-height: 1.6; background: -webkit-linear-gradient(#2c66b8, #8859ec); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-.earthMobile { display: flex; }
-.earthImageMobile { width: clamp(180px, 25vw, 300px); height: auto; border-radius: 50%; }
-.earthContainer { order: 3; min-width: 0; display: flex; align-items: center; justify-content: center; }
-.earthImage { width: 100%; max-width: 400px; height: auto; object-fit: contain; border-radius: 50%; }
 @media (max-width: 1200px) {
   .middleWrapper { display: flex; flex-direction: column; padding: 1.5rem 1rem 3rem; gap: 2.5rem; }
-  .phraseSection { flex-wrap: wrap; gap: 2rem; }
-  .static { flex: 1 1 260px; text-align: left; font-size: clamp(1.4rem, 4.5vw, 2.6rem); }
-  .static > strong { font-size: clamp(2.6rem, 9vw, 5.2rem); line-height: 1.2; }
-  .enjoy { font-size: clamp(1rem, 3.2vw, 1.75rem); padding-top: 1rem; }
-  .earthMobile { display: flex; }
-  .earthImageMobile { width: clamp(140px, 30vw, 300px); height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 50%; }
-  .earthContainer { display: none !important; }
   .carouselContainer { order: 1; max-width: none; }
   .imageWrapper { height: 420px; }
   .newsTitle { font-size: clamp(1.4rem, 2.8vw, 2rem); }
@@ -109,9 +93,6 @@
   .newsCard { flex-direction: column; }
   .imageWrapper { width: 100%; border-right: 0; border-bottom: 1px solid hsl(var(--border)); }
   .middleWrapper { padding: 1rem 0 2rem; }
-  .phraseSection { flex-direction: column; text-align: center; }
-  .static { text-align: center; flex: 0 1 auto; }
-  .earthImageMobile { width: clamp(150px, 52vw, 260px); }
   .imageWrapper { height: 270px; padding: 10px; }
   .newsContent { padding: 1.15rem; }
   .newsDescription { line-height: 1.8; }

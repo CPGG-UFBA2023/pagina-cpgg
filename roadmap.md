@@ -94,3 +94,9 @@
 - [x] Dar às notícias uma seção própria larga, com imagem e texto lado a lado
 - [x] Manter frase institucional e planeta em uma faixa separada
 - [x] Conferir computador, celular e transição suave
+
+# Abertura com vídeo e Terra
+
+- [x] Colocar vídeo à esquerda e Terra com frase à direita antes das notícias
+- [x] Empilhar vídeo, Terra e notícias no celular sem recortes
+- [x] Conferir composição, reprodução e notícias no navegador

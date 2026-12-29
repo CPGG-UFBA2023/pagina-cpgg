@@ -1,3 +1,5 @@
+import { useLayoutEffect, useState } from 'react'
+import earth from '../../assets/earth-photos.jpg'
 import { Header } from '../../components/Header/'
 import { Footer } from '../../components/Footer/'
 import { Middle } from './components/Middle/'
@@ -15,6 +17,17 @@ export function Home() {
 }
 
 function HomeContent() {
+  const [headerOffset, setHeaderOffset] = useState(180)
+  useLayoutEffect(() => {
+    const header = document.querySelector('header')
+    if (!header) return
+    const measure = () => setHeaderOffset(Math.ceil(header.getBoundingClientRect().bottom))
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(header)
+    window.addEventListener('resize', measure)
+    return () => { observer.disconnect(); window.removeEventListener('resize', measure) }
+  }, [])
   const drone = useQuery({
     queryKey: ['home-drone-video-url'],
     queryFn: async () => {
@@ -31,9 +44,17 @@ function HomeContent() {
       <NewYearGreeting />
       <Header />
       
-      {/* Video Section - Full Screen */}
-      <section className={styles.videoSection}>
-        <VideoSection videoUrl={drone.data} unavailable={drone.isError} onRetry={() => { void drone.refetch() }} />
+      <section className={styles.opening} style={{ marginTop: headerOffset + 24 }} aria-label="Apresentação do CPGG">
+        <div className={styles.videoSection}>
+          <VideoSection videoUrl={drone.data} unavailable={drone.isError} onRetry={() => { void drone.refetch() }} />
+        </div>
+        <section className={styles.earthSection} aria-label="Terra e missão científica">
+          <img src={earth} alt="Earth" className={styles.earthImage} decoding="async" />
+          <div className={styles.phrase}>
+            <h1><strong>Earth</strong><span>is our Goal</span></h1>
+            <p>Enjoy our best solutions for <strong>scientific</strong> and trade proposals</p>
+          </div>
+        </section>
       </section>
       
       {/* Content Section */}
