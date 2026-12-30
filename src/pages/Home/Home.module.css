@@ -34,26 +34,28 @@
   justify-content: center;
   min-width: 0;
   padding: clamp(28px, 4vw, 56px);
-  gap: clamp(32px, 7vw, 100px);
+  gap: clamp(24px, 5vw, 72px);
   border: 1px solid hsl(var(--primary-foreground) / .15);
   border-radius: 18px;
   background: radial-gradient(ellipse at top, hsl(var(--admin-accent) / .28), transparent 75%);
   color: hsl(var(--primary-foreground));
 }
 .earthImage {
-  width: clamp(180px, 25vw, 320px);
+  width: clamp(240px, 32vw, 400px);
+  max-width: 42%;
+  flex-shrink: 0;
   height: auto;
   aspect-ratio: 1;
   object-fit: contain;
   border-radius: 50%;
   filter: drop-shadow(0 0 28px hsl(var(--admin-accent) / .35));
 }
-.phrase { text-align: left; max-width: 450px; min-width: 0; overflow-wrap: anywhere; }
+.phrase { text-align: left; max-width: 560px; min-width: 0; overflow-wrap: anywhere; }
 .phrase h1 { margin: 0; line-height: 1.08; font-weight: 500; }
 .phrase h1:focus { outline: none; }
-.phrase h1 strong { display: block; font-size: clamp(3.5rem, 6vw, 6.25rem); letter-spacing: -.04em; }
-.phrase h1 span { display: block; font-size: clamp(1.5rem, 2.5vw, 2.25rem); margin-top: 6px; }
-.phrase p { font-size: clamp(1rem, 1.7vw, 1.9rem); line-height: 1.3; margin: 24px 0 0; color: hsl(var(--primary-foreground)); }
+.phrase h1 strong { display: block; font-size: clamp(4rem, 7.5vw, 7.5rem); letter-spacing: -.04em; }
+.phrase h1 span { display: block; font-size: clamp(1.75rem, 3vw, 2.75rem); margin-top: 6px; }
+.phrase p { font-size: clamp(1.15rem, 2.1vw, 2.25rem); line-height: 1.3; margin: 24px 0 0; color: hsl(var(--primary-foreground)); }
 .phrase p strong { display: block; font-weight: 700; line-height: 1.6; }
 .phrase h1 strong, .phrase p strong {
   background: linear-gradient(180deg, hsl(var(--mission-blue)), hsl(var(--mission-violet)));
@@ -89,22 +91,21 @@
 @media (max-width: 760px) {
   .opening { width: calc(100% - 32px); }
   .earthSection { flex-direction: row; gap: 20px; padding: 28px 20px; }
-  .earthImage { width: clamp(120px, 27vw, 180px); flex-shrink: 0; }
+  .earthImage { width: clamp(150px, 31vw, 235px); max-width: 38%; }
   .phrase { text-align: left; }
-  .phrase h1 strong { font-size: clamp(2.4rem, 7vw, 3.5rem); }
-  .phrase h1 span { font-size: clamp(1.3rem, 3.8vw, 1.75rem); }
-  .phrase p { font-size: .95rem; margin-top: 12px; }
+  .phrase h1 strong { font-size: clamp(2.8rem, 8vw, 4rem); }
+  .phrase h1 span { font-size: clamp(1.5rem, 4vw, 2rem); }
+  .phrase p { font-size: clamp(1.05rem, 2.5vw, 1.25rem); margin-top: 16px; }
   .middle.middle { padding: 20px 16px 32px; }
 }
 @media (max-width: 380px) {
   .earthSection { gap: 12px; padding: 24px 14px; }
-  .earthImage { width: 100px; }
-  .phrase p { font-size: .85rem; }
 }
 @media (max-width: 480px) {
   .earthSection { flex-direction: column; text-align: center; gap: 16px; padding: 24px 18px; }
-  .earthImage { width: clamp(140px, 45vw, 190px); }
+  .earthImage { width: clamp(180px, 55vw, 240px); max-width: 100%; }
   .phrase { text-align: center; width: 100%; }
-  .phrase p { font-size: 1rem; line-height: 1.5; }
+  .phrase h1 strong { font-size: clamp(3.25rem, 13vw, 4rem); }
+  .phrase p { font-size: 1.15rem; line-height: 1.5; }
 }
 .Container footer { flex-shrink: 0 !important; max-height: none !important; }
