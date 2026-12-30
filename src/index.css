@@ -171,7 +171,7 @@ All colors MUST be HSL.
   }
 
   /* Main app container */
-  body > div:not(.sign):not(:has(.sign)):not(:has(.home-page-container)):not(.productivity-report-dialog) {
+  body:not(:has(.home-page-container)) > div:not(.sign):not(:has(.sign)):not(.productivity-report-dialog) {
     height: 100vh !important;
     display: flex !important;
     flex-direction: column !important;
@@ -702,16 +702,33 @@ All colors MUST be HSL.
 /* Página inicial em todas as telas: rolagem natural, sem clipping
    e sem sobreposição entre conteúdo e rodapé. */
 @layer base {
-  html:has(.home-page-container),
-  body:has(.home-page-container):has(.home-page-container) {
+  html:has(.home-page-container) {
     height: auto !important;
     max-height: none !important;
     overflow-y: auto !important;
-    overflow-x: hidden !important;
+    overflow-x: clip !important;
+    scrollbar-gutter: stable;
+    scrollbar-width: auto;
+    scrollbar-color: hsl(var(--admin-accent)) hsl(var(--primary));
+  }
+
+  html:has(.home-page-container)::-webkit-scrollbar { width: 12px; }
+  html:has(.home-page-container)::-webkit-scrollbar-track { background: hsl(var(--primary)); }
+  html:has(.home-page-container)::-webkit-scrollbar-thumb {
+    background: hsl(var(--admin-accent));
+    border: 3px solid hsl(var(--primary));
+    border-radius: 12px;
+  }
+
+  /* Only the document owns scrolling; body must not create a second
+     scroll area that competes with the browser's scrollbar. */
+  body:has(.home-page-container):has(.home-page-container) {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
   }
 
   body:has(.home-page-container) #root,
-  body:has(.home-page-container):has(.home-page-container) > div,
   body:has(.home-page-container) > div > .home-page-container,
   .home-page-container {
     height: auto !important;
@@ -723,5 +740,11 @@ All colors MUST be HSL.
   .home-page-container footer {
     max-height: none !important;
     flex-shrink: 0 !important;
+  }
+
+  /* The empty notification host is not a full-height page. */
+  body:has(.home-page-container) #root > div:not(.home-page-container) {
+    height: auto !important;
+    min-height: 0 !important;
   }
 }
