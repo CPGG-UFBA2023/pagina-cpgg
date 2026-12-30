@@ -65,22 +65,44 @@
   text-align: center;
   display: inline-flex;
   align-items: center;
-  gap: 20px;
-  padding: 18px 32px;
-  border: 1px solid hsl(var(--primary-foreground) / .6);
+  justify-content: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 11px 26px;
+  border: 1px solid hsl(var(--primary-foreground) / .28);
   border-radius: 999px;
-  background: hsl(var(--admin-accent));
-  color: hsl(var(--primary-foreground));
-  font-size: clamp(1.1rem, 2vw, 1.4rem);
-  font-weight: 600;
+  background: hsl(var(--primary) / .22);
+  -webkit-backdrop-filter: blur(12px) saturate(120%);
+  backdrop-filter: blur(12px) saturate(120%);
+  color: hsl(var(--primary-foreground) / .92);
+  font-size: clamp(.72rem, 1.3vw, .84rem);
+  font-weight: 500;
+  letter-spacing: .22em;
+  text-transform: uppercase;
   cursor: pointer;
-  box-shadow: 0 8px 32px hsl(var(--primary) / .3);
+  box-shadow: none;
+  transition: background-color .4s ease, border-color .4s ease, color .4s ease, gap .4s ease;
 }
-.enterButton:hover { background: hsl(var(--admin-accent) / .85); }
-.enterButton:focus-visible { outline: 3px solid hsl(var(--primary-foreground)); outline-offset: 5px; }
+.enterButton:hover {
+  background: hsl(var(--primary) / .42);
+  border-color: hsl(var(--primary-foreground) / .55);
+  color: hsl(var(--primary-foreground));
+  gap: 18px;
+}
+.enterButton:focus-visible {
+  outline: 1px solid hsl(var(--primary-foreground) / .85);
+  outline-offset: 4px;
+}
+.enterButton span {
+  font-size: 1.05em;
+  font-weight: 400;
+  letter-spacing: 0;
+  transition: transform .4s ease;
+}
+.enterButton:hover span { transform: translateX(3px); }
 @media (max-height: 450px) {
   .overlay { padding: 16px 20px max(16px, env(safe-area-inset-bottom)); }
-  .enterButton { padding: 12px 24px; }
+  .enterButton { padding: 9px 20px; }
   .playButton { margin-bottom: 12px; padding: 10px 16px; }
 }
 
